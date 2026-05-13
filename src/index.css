@@ -1,0 +1,267 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+@import url('https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #F4F6F8;
+  color: #222;
+}
+/* ===== Buttons ===== */
+.btn-primary-custom {
+  background-color: #4F46E5;
+  border: none;
+  color: white;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.btn-primary-custom:hover:not(:disabled) {
+  background-color: #4338CA;
+}
+.btn-primary-custom:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* ===== Forms ===== */
+.form-input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid #D1D5DB;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  background-color: white;
+}
+.form-input:focus {
+  outline: none;
+  border-color: #4F46E5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+/* ===== Avatar ===== */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #4F46E5;
+  color: white;
+  font-weight: 600;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar-sm { width: 32px; height: 32px; font-size: 0.75rem; }
+.avatar-md { width: 44px; height: 44px; font-size: 0.95rem; }
+.avatar-lg { width: 56px; height: 56px; font-size: 1.1rem; }
+.online-dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 11px;
+  height: 11px;
+  background-color: #22C55E;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+/* ===== Auth Pages ===== */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: #F4F6F8;
+}
+.auth-card {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 2.25rem;
+  border-radius: 0.875rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+/* ===== Chat Layout ===== */
+.chat-app {
+  display: flex;
+  height: 100vh;
+  background-color: white;
+}
+.sidebar {
+  width: 320px;
+  border-right: 1px solid #E5E7EB;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+}
+.chat-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #F9FAFB;
+  min-width: 0;
+}
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 50;
+  }
+  .sidebar.hidden-mobile {
+    display: none;
+  }
+  .chat-window.hidden-mobile {
+    display: none;
+  }
+}
+/* ===== Sidebar Header ===== */
+.sidebar-header {
+  padding: 1rem;
+  border-bottom: 1px solid #E5E7EB;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* ===== User List Item ===== */
+.user-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  border-bottom: 1px solid #F3F4F6;
+  transition: background-color 0.1s ease;
+}
+.user-item:hover {
+  background-color: #F9FAFB;
+}
+.user-item.active {
+  background-color: #EEF2FF;
+}
+.user-item .user-name {
+  font-weight: 600;
+  color: #111827;
+  font-size: 0.95rem;
+  margin: 0;
+}
+.user-item .user-status {
+  font-size: 0.8rem;
+  color: #6B7280;
+  margin: 0;
+}
+/* ===== Chat Header ===== */
+.chat-header {
+  padding: 0.875rem 1.25rem;
+  background: white;
+  border-bottom: 1px solid #E5E7EB;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+/* ===== Messages ===== */
+.messages-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.message {
+  max-width: 70%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+.message.sent {
+  align-self: flex-end;
+  background-color: #4F46E5;
+  color: white;
+  border-bottom-right-radius: 0.25rem;
+}
+.message.received {
+  align-self: flex-start;
+  background-color: white;
+  color: #111827;
+  border: 1px solid #E5E7EB;
+  border-bottom-left-radius: 0.25rem;
+}
+.message-time {
+  font-size: 0.7rem;
+  margin-top: 4px;
+  opacity: 0.75;
+  text-align: right;
+}
+/* ===== Message Input ===== */
+.message-input-area {
+  padding: 0.875rem 1.25rem;
+  background: white;
+  border-top: 1px solid #E5E7EB;
+  display: flex;
+  gap: 0.5rem;
+}
+.message-input-area input {
+  flex: 1;
+  padding: 0.625rem 1rem;
+  border: 1px solid #E5E7EB;
+  border-radius: 1.5rem;
+  font-size: 0.95rem;
+  background-color: #F9FAFB;
+}
+.message-input-area input:focus {
+  outline: none;
+  border-color: #4F46E5;
+  background-color: white;
+}
+/* ===== Empty States ===== */
+.empty-chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #6B7280;
+  text-align: center;
+  padding: 2rem;
+}
+/* ===== Icon Button ===== */
+.icon-btn {
+  background: transparent;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #6B7280;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.icon-btn:hover {
+  background-color: #F3F4F6;
+  color: #111827;
+}
